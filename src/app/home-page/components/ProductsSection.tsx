@@ -281,26 +281,26 @@ export default function ProductsSection() {
                                   TC No: {product.certification.tcNumber}
                                 </span>
                               </div>
-                            )}
-
-                            {/* Certification status */}
-                            {product.certification.status && (
-                              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10">
-                                <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-
-                                <span className="font-heading font-bold text-md text-red-400">
-                                  {product.certification.status}
-                                </span>
-                              </div>
-                            )}                            
+                            )}                         
                           </>
                         )}
                       </div>
 
                       {/* Product name */}
-                      <h3 className="font-heading font-black text-2xl lg:text-3xl text-foreground tracking-tight mb-3">
-                        {product.name}
-                      </h3>
+                      <div className="flex flex-wrap items-center gap-3 mb-3">
+                        <h3 className="font-heading font-black text-2xl lg:text-3xl text-foreground tracking-tight">
+                          {product.name}
+                        </h3>
+
+                        {product.certification?.status && (
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10 whitespace-nowrap">
+                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+                            <span className="font-bold text-md text-red-400">
+                              {product.certification.status}
+                            </span>
+                          </div>
+                        )}
+                      </div>
 
                       {/* Subtitle */}
                       <p className="text-sm text-muted mb-2">
