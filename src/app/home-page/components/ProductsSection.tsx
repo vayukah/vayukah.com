@@ -274,17 +274,6 @@ export default function ProductsSection() {
                         {/* Certification badges — only when certification data exists */}
                         {product.certification && (
                           <>
-                            {/* Certification status */}
-                            {product.certification.status && (
-                              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10">
-                                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-
-                                <span className="text-xs font-bold text-blue-400">
-                                  {product.certification.status}
-                                </span>
-                              </div>
-                            )}
-
                             {/* Type Certificate Number */}
                             {product.certification.tcNumber && (
                               <div className="inline-flex items-center px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10">
@@ -293,6 +282,17 @@ export default function ProductsSection() {
                                 </span>
                               </div>
                             )}
+
+                            {/* Certification status */}
+                            {product.certification.status && (
+                              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-red-500/30 bg-red-500/10">
+                                <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
+
+                                <span className="font-heading font-bold text-md text-red-400">
+                                  {product.certification.status}
+                                </span>
+                              </div>
+                            )}                            
                           </>
                         )}
                       </div>
