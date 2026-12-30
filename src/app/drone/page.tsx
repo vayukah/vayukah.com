@@ -201,6 +201,15 @@ export default function DronePage() {
 
               {/* Right: Drone image */}
               <div className="relative  items-center justify-center">
+                <div className="absolute -top-10 right-0 z-30 w-14 sm:w-16 md:w-20 lg:w-24">
+                  <AppImage
+                    src="/assets/images/Drones/DGCA_Type_Certified_Badge.png"
+                    alt="VIGOR S50 Type Certificate"
+                    width={200}
+                    height={200}
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="w-[460px] h-[460px] rounded-full" style={{ border: '1px solid rgba(235,138,12,0.1)', animation: 'spin 30s linear infinite' }} />
                   <div className="absolute w-[340px] h-[340px] rounded-full" style={{ border: '1px solid rgba(235,138,12,0.1)', animation: 'spin 20s linear infinite reverse' }} />

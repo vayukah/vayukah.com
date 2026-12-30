@@ -124,6 +124,15 @@ export default function HeroSection({ onWatchVideo }: HeroSectionProps) {
 
           {/* Right: Drone image */}
           <div className="relative  items-center justify-center">
+            <div className="absolute -top-20 right-1 z-20 w-16 sm:w-20 md:w-24 lg:w-34 xl:w-36">
+              <AppImage
+                src="/assets/images/Drones/DGCA_Type_Certified_Badge.png"
+                alt="Vayukah"
+                width={300}
+                height={200}
+                className="w-full h-auto object-contain"
+              />
+            </div>
             {/* Orbital rings */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div

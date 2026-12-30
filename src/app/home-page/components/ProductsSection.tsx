@@ -5,14 +5,19 @@ import React, { useRef, useEffect } from 'react';
 import Link from 'next/link';
 import AppImage from '@/components/ui/AppImage';
 
-type ProductSpec = {
+interface ProductSpec {
   label: string;
   value: string;
-};
+}
 
 type ProductTheme = 'orange' | 'blue' | 'green' | 'purple';
 
-type Product = {
+interface ProductCertification {
+  status: string;
+  tcNumber: string;
+}
+
+interface Product {
   name: string;
   category: string;
   subtitle: string;
@@ -22,7 +27,10 @@ type Product = {
   href: string;
   theme: ProductTheme;
   specs: ProductSpec[];
-};
+
+  // Optional certification details
+  certification?: ProductCertification;
+}
 
 const products: Product[] = [
   {
@@ -35,12 +43,20 @@ const products: Product[] = [
     imageAlt: 'VIGOR S50 survey UAV showing its frame and motor configuration',
     href: '/drone',
     theme: 'orange',
+
+    // Certification is enabled only for VIGOR S50
+    certification: {
+      status: 'TYPE - CERTIFIED',
+      tcNumber: 'T12260000158/00',
+    },
+
     specs: [
       { label: 'Flight Time', value: '45 min' },
       { label: 'Swappable Payloads', value: 'Multi Camera' },
       { label: 'Top Speed', value: '10 m/s' },
     ],
   },
+
   {
     name: 'Delivery Drone',
     category: 'Delivery Platform',
@@ -57,6 +73,7 @@ const products: Product[] = [
       { label: 'Top Speed', value: '10 m/s' },
     ],
   },
+
   {
     name: 'Viper VTOL',
     category: 'Survey and Mapping Platform',
@@ -73,7 +90,9 @@ const products: Product[] = [
       { label: 'Top Speed', value: '15 m/s' },
     ],
   },
-  /*{
+
+  /*
+  {
     name: 'Product Four',
     category: 'UAV Platform',
     subtitle: 'Next-generation UAV solution',
@@ -88,7 +107,8 @@ const products: Product[] = [
       { label: 'Payload', value: 'Custom Payload' },
       { label: 'Top Speed', value: '8 m/s' },
     ],
-  },*/
+  },
+  */
 ];
 
 const productThemes = {
@@ -101,9 +121,9 @@ const productThemes = {
     text: 'text-orange-400',
     spec: 'text-orange-300',
     glow: 'rgba(249,115,22,0.15)',
-    hover:
-      'hover:bg-orange-500/20 hover:border-orange-500/40',
+    hover: 'hover:bg-orange-500/20 hover:border-orange-500/40',
   },
+
   blue: {
     card: 'card-lift-blue',
     border: 'border-blue-500/20',
@@ -113,9 +133,9 @@ const productThemes = {
     text: 'text-blue-400',
     spec: 'text-blue-300',
     glow: 'rgba(59,130,246,0.15)',
-    hover:
-      'hover:bg-blue-500/20 hover:border-blue-500/40',
+    hover: 'hover:bg-blue-500/20 hover:border-blue-500/40',
   },
+
   green: {
     card: 'card-lift-green',
     border: 'border-green-500/20',
@@ -125,9 +145,9 @@ const productThemes = {
     text: 'text-green-400',
     spec: 'text-green-300',
     glow: 'rgba(34,197,94,0.15)',
-    hover:
-      'hover:bg-green-500/20 hover:border-green-500/40',
+    hover: 'hover:bg-green-500/20 hover:border-green-500/40',
   },
+
   purple: {
     card: 'card-lift-purple',
     border: 'border-purple-500/20',
@@ -137,8 +157,7 @@ const productThemes = {
     text: 'text-purple-400',
     spec: 'text-purple-300',
     glow: 'rgba(168,85,247,0.15)',
-    hover:
-      'hover:bg-purple-500/20 hover:border-purple-500/40',
+    hover: 'hover:bg-purple-500/20 hover:border-purple-500/40',
   },
 };
 
@@ -175,10 +194,12 @@ export default function ProductsSection() {
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px bg-gradient-to-r from-transparent via-orange-500/30 to-transparent" />
 
       <div className="max-w-7xl mx-auto">
+
         {/* Section header */}
         <div className="mb-14 reveal">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-[2px] h-5 bg-orange-500" />
+
             <span className="text-xs font-bold uppercase tracking-[0.35em] text-muted">
               Hardware
             </span>
@@ -214,7 +235,7 @@ export default function ProductsSection() {
                   className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${theme.accent}`}
                 />
 
-                {/* Alternating grid — same pattern as SolutionsSection */}
+                {/* Alternating grid */}
                 <div
                   className={`grid md:grid-cols-2 gap-0 ${
                     index % 2 === 1 ? 'md:grid-flow-dense' : ''
@@ -227,22 +248,53 @@ export default function ProductsSection() {
                     }`}
                   >
                     <div>
-                      {/* Category badge */}
-                      <div
-                        className={`badge-hover inline-flex items-center gap-2 px-3 py-1 rounded-full border ${theme.badge} mb-4 transition-all duration-250 ${theme.hover}`}
-                        style={{
-                          transition:
-                            'background 0.25s ease, border-color 0.25s ease',
-                        }}
-                      >
+
+                      {/* Dynamic Category and Certification badges */}
+                      <div className="flex flex-wrap items-center gap-2 mb-4">
+
+                        {/* Category badge — displayed for every product */}
                         <div
-                          className={`w-1.5 h-1.5 rounded-full ${theme.dot}`}
-                        />
-                        <span
-                          className={`text-xs font-bold ${theme.text} tracking-wide`}
+                          className={`badge-hover inline-flex items-center gap-2 px-3 py-1 rounded-full border ${theme.badge} transition-all duration-250 ${theme.hover}`}
+                          style={{
+                            transition:
+                              'background 0.25s ease, border-color 0.25s ease',
+                          }}
                         >
-                          {product.category}
-                        </span>
+                          <div
+                            className={`w-1.5 h-1.5 rounded-full ${theme.dot}`}
+                          />
+
+                          <span
+                            className={`text-xs font-bold ${theme.text} tracking-wide`}
+                          >
+                            {product.category}
+                          </span>
+                        </div>
+
+                        {/* Certification badges — only when certification data exists */}
+                        {product.certification && (
+                          <>
+                            {/* Certification status */}
+                            {product.certification.status && (
+                              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-blue-500/30 bg-blue-500/10">
+                                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
+
+                                <span className="text-xs font-bold text-blue-400">
+                                  {product.certification.status}
+                                </span>
+                              </div>
+                            )}
+
+                            {/* Type Certificate Number */}
+                            {product.certification.tcNumber && (
+                              <div className="inline-flex items-center px-3 py-1 rounded-full border border-green-500/30 bg-green-500/10">
+                                <span className="text-xs font-bold text-green-400">
+                                  TC No: {product.certification.tcNumber}
+                                </span>
+                              </div>
+                            )}
+                          </>
+                        )}
                       </div>
 
                       {/* Product name */}
@@ -250,6 +302,7 @@ export default function ProductsSection() {
                         {product.name}
                       </h3>
 
+                      {/* Subtitle */}
                       <p className="text-sm text-muted mb-2">
                         {product.subtitle}
                       </p>
@@ -278,6 +331,7 @@ export default function ProductsSection() {
                       className={`inline-flex items-center gap-2 text-sm font-bold ${theme.text} hover:text-foreground transition-colors group-hover:gap-3 duration-300`}
                     >
                       Know More
+
                       <svg
                         width="16"
                         height="16"
@@ -307,6 +361,7 @@ export default function ProductsSection() {
                       }}
                     />
 
+                    {/* Product image */}
                     <AppImage
                       src={product.image}
                       alt={product.imageAlt}
@@ -314,7 +369,7 @@ export default function ProductsSection() {
                       className="object-contain object-center p-11 group-hover:scale-105 transition-transform duration-700"
                     />
 
-                    {/* Directional overlay — same alternating pattern */}
+                    {/* Directional overlay */}
                     <div
                       className="absolute inset-0 pointer-events-none"
                       style={{
